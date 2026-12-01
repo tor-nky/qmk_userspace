@@ -1,6 +1,6 @@
 //#define QUICK_TAP_TERM 0
 #define TAPPING_TERM 200
-#define PERMISSIVE_HOLD
+#define HOLD_ON_OTHER_KEY_PRESS
 
 // fix iPhone and iPad power adapter issue
 // iOS device need lessthan 100
