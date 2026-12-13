@@ -28,7 +28,7 @@
 // 修正: naginata.hはextern宣言のみになったので、実体はここで定義する
 user_config_t naginata_config;
 
-static bool naginata_type(uint16_t, keyrecord_t *);
+static bool naginata_type(const uint16_t, const keyrecord_t *);
 
 static bool is_naginata = false; // 薙刀式がオンかオフか
 static uint8_t naginata_layer = 0; // NG_*を配置しているレイヤー番号
@@ -214,7 +214,7 @@ static void ng_send_kana_fast(const char *str) {
         }
         clear_keys();
         for (uint8_t i = 0; i < len; i++, str++) {
-            char ascii_code = pgm_read_byte(str);
+            const char ascii_code = pgm_read_byte(str);
             uint8_t keycode = pgm_read_byte(&ascii_to_keycode_lut[(uint8_t)ascii_code]);
             // バッファに同じキーがある
             if (i > 0 && is_key_pressed(keycode)) { // QMK Firmware 0.23 〜
@@ -808,7 +808,7 @@ static void ng_enter(void) { // {Enter}
 
 // リピート対応の方向キー移動
 // リピート中を示す変数を更新
-static void ng_move_cursor_with_repeat(bool shift, uint8_t code, uint8_t count) {
+static void ng_move_cursor_with_repeat(const bool shift, const uint8_t code, const uint8_t count) {
   if (code == KC_NO)  return;
 
   if (shift) {
@@ -851,7 +851,7 @@ static uint8_t convert_ty(uint8_t code) {
   return code;
 }
 // リピート対応の縦横変換を伴う方向キー移動
-static void ng_move_cursor_with_ty_repeat(bool shift, uint8_t code, uint8_t count) {
+static void ng_move_cursor_with_ty_repeat(const bool shift, const uint8_t code, const uint8_t count) {
   ng_move_cursor_with_repeat(shift, convert_ty(code), count);
 }
 static void ng_1_back_cursor_r(void) { // {↑}
@@ -2011,7 +2011,7 @@ static const PROGMEM naginata_keymap ngmap[] = {
 };
 
 // 薙刀式のレイヤー、オンオフするキー
-void set_naginata(uint8_t layer, uint16_t *onk, uint16_t *offk) {
+void set_naginata(const uint8_t layer, const uint16_t *onk, const uint16_t *offk) {
   naginata_layer = layer;
   ngon_keys[0] = *onk;
   ngon_keys[1] = *(onk+1);
@@ -2082,7 +2082,7 @@ void naginata_off(void) {
   naginata_clear();
   layer_off(naginata_layer);
 
-  uint8_t mods = get_mods();
+  const uint8_t mods = get_mods();
   clear_mods();
 #if defined(NG_BMP)
   bmp_send_string(SS_TAP(X_LANGUAGE_2));  // (Mac)英数
@@ -2115,7 +2115,7 @@ bool naginata_state(void) {
   return is_naginata;
 }
 
-static void ng_set_unicode_mode(uint8_t os) {
+static void ng_set_unicode_mode(const uint8_t os) {
   switch (os) {
     case NG_WIN:
       set_unicode_input_mode(UNICODE_MODE_WINCOMPOSE);
@@ -2199,8 +2199,8 @@ void kouchi_shift_toggle(void) {
 }
 
 // Shift+英字 で IMEオフ
-static bool process_shifted_alphabet(uint16_t keycode, keyrecord_t *record) {
-  uint8_t mods = get_mods();
+static bool process_shifted_alphabet(const uint16_t keycode, const keyrecord_t *record) {
+  const uint8_t mods = get_mods();
   // 装飾キーにシフトだけを押していて、アルファベットが押されたとき
   if ((mods & (MOD_BIT(KC_LEFT_SHIFT) | MOD_BIT(KC_RIGHT_SHIFT)))
       && !(mods & ~(MOD_BIT(KC_LEFT_SHIFT) | MOD_BIT(KC_RIGHT_SHIFT)))
@@ -2213,7 +2213,7 @@ static bool process_shifted_alphabet(uint16_t keycode, keyrecord_t *record) {
 
 // modifierが押されたら薙刀式レイヤーをオフしてベースレイヤーに戻す
 // get_mods()がうまく動かない
-static bool process_modifier(uint16_t keycode, keyrecord_t *record) {
+static bool process_modifier(const uint16_t keycode, const keyrecord_t *record) {
   if (IS_MODIFIER_KEYCODE(keycode) || IS_QK_MOD_TAP(keycode)) {
     if (record->event.pressed) {
       naginata_type(KC_NO, record); // 未出力キーを処理
@@ -2234,7 +2234,7 @@ static bool process_modifier(uint16_t keycode, keyrecord_t *record) {
 static uint16_t fghj_buf = KC_NO; // 押しているJかKのキーコード
 
 // 薙刀式の起動処理(容量が大きいCOMBOを使わない)
-static bool enable_naginata(uint16_t keycode, keyrecord_t *record) {
+static bool enable_naginata(const uint16_t keycode, const keyrecord_t *record) {
   // キープレス
   if (record->event.pressed) {
     // １キー目がかなオン・オフキーだった
@@ -2274,7 +2274,7 @@ static bool enable_naginata(uint16_t keycode, keyrecord_t *record) {
 
 // #define LOG_PROCESS_NAGINATA
 // 薙刀式の入力処理
-bool process_naginata(uint16_t keycode, keyrecord_t *record) {
+bool process_naginata(const uint16_t keycode, const keyrecord_t *record) {
   // // まれに薙刀モードオンのまま、レイヤーがオフになることがあるので、対策
   // if (n_modifier == 0 && is_naginata && !layer_state_is(naginata_layer))
   //   layer_on(naginata_layer);
@@ -2338,7 +2338,7 @@ bool process_naginata(uint16_t keycode, keyrecord_t *record) {
 }
 
 // ngmap[num].key を返す
-static Ngkey ngmap_key_sub(Ngmap_num num) {
+static Ngkey ngmap_key_sub(const Ngmap_num num) {
 #if defined(__AVR__)
   Ngkey key;
   memcpy_P(&key, &ngmap[num].key, sizeof(key));
@@ -2350,7 +2350,7 @@ static Ngkey ngmap_key_sub(Ngmap_num num) {
 
 // かな定義を探し、配列の添え字を返す
 // 見つからないと NGMAP_COUNT を返す
-static Ngmap_num ng_search(Ngkey searching_key) {
+static Ngmap_num ng_search(const Ngkey searching_key) {
   // if (!searching_key)  return false;
   for (Ngmap_num num = NGMAP_COUNT; num-- > 0; ) {  // 逆順で検索
     if (searching_key == ngmap_key_sub(num)) {
@@ -2362,9 +2362,9 @@ static Ngmap_num ng_search(Ngkey searching_key) {
 
 // かな定義を探し出力する
 // 成功すれば true を返す
-static bool ng_search_and_send(Ngkey searching_key) {
+static bool ng_search_and_send(const Ngkey searching_key) {
   // if (!searching_key)  return false;
-  Ngmap_num num = ng_search(searching_key);
+  const Ngmap_num num = ng_search(searching_key);
   if (num < NGMAP_COUNT) {
 #if defined(__AVR__)
     void (*func)(void);
@@ -2383,48 +2383,34 @@ static bool ng_search_and_send(Ngkey searching_key) {
 // WaitShift: 時限後置シフトを待つ, WaitDouji: センターシフトを押しながらの同時押しの制限時間を待つ
 enum TransState { None, One, Multipul, WaitShift, WaitDouji };
 
-static enum TransState which_trans_state(Ngkey search) {
+static enum TransState which_trans_state(const Ngkey search) {
   enum TransState state = None;
 #if defined (NG_SHIFTED_DOUJI_MS)
-  bool shifted = (search & B_SHFT) && search != B_SHFT;
+  const bool shifted = (search & B_SHFT) && search != B_SHFT;
 #endif
 
   for (Ngmap_num num = 0; num < NGMAP_COUNT; num++) {
-    Ngkey key;
-    key = ngmap_key_sub(num);
+    const Ngkey key = ngmap_key_sub(num);
     // search を含む
     if ((key & search) == search) {
+      const Ngkey remains = key ^ search;
+      if (remains == 0) {
+        if (state == None) {
+          state = One;
+        }
 #if defined (NG_SHIFTED_DOUJI_MS)
       // センターシフトを押しながらの同時押しの判定
-      if (shifted) {
-        if (key == search) {
-          state = One;
-        } else {
-          return WaitDouji;
-        }
-      } else
+      } else if (shifted) {
+        return WaitDouji;
 #endif
-      {
-        Ngkey remains = key ^ search;
-        switch (remains) {
-          case 0:
-            if (state == None) {
-              state = One;
-            }
-            break;
 #if defined (NG_KOUCHI_SHIFT_MS)  // 後置シフトの時間制限あり
-          case B_SHFT:
-            if (naginata_config.kouchi_shift) {
-              state = WaitShift;
-            }
-            break;
-#endif
-          default:
-            if (naginata_config.kouchi_shift || !(remains & B_SHFT)) {
-              return Multipul;
-            }
-            break;
+      } else if (remains == B_SHFT) {
+        if (naginata_config.kouchi_shift) {
+          state = WaitShift;
         }
+#endif
+      } else if (naginata_config.kouchi_shift || !(remains & B_SHFT)) {
+        return Multipul;
       }
     }
   }
@@ -2438,7 +2424,7 @@ static enum TransState trans_state = None;
 // キー入力を文字に変換して出力する
 // 薙刀式のキー入力だったなら false を返す
 // そうでない時は未出力を全て出力、true を返してQMKにまかせる
-static bool naginata_type(uint16_t keycode, keyrecord_t *record) {
+static bool naginata_type(const uint16_t keycode, const keyrecord_t *record) {
   static Ngkey waiting_keys[NKEYS]; // 各ビットがキーに対応する
   static Ngkey repeating_key = 0;
   static bool center_shift = false; // センターシフトの連続用

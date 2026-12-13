@@ -39,9 +39,9 @@
 #endif
 
 // 薙刀式レイヤーとオン/オフキーを設定する。keyboard_post_init_userから呼ぶ
-void set_naginata(uint8_t, uint16_t *, uint16_t *);
+void set_naginata(const uint8_t, const uint16_t *, const uint16_t *);
 // process_record_userから呼ぶ。falseを返したらキー入力を消費済み
-bool process_naginata(uint16_t, keyrecord_t *);
+bool process_naginata(const uint16_t, const keyrecord_t *);
 
 void naginata_on(void);
 void naginata_off(void);
