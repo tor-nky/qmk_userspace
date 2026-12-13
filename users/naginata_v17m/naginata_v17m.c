@@ -2390,41 +2390,27 @@ static enum TransState which_trans_state(Ngkey search) {
 #endif
 
   for (Ngmap_num num = 0; num < NGMAP_COUNT; num++) {
-    Ngkey key;
-    key = ngmap_key_sub(num);
+    Ngkey key = ngmap_key_sub(num);
     // search を含む
     if ((key & search) == search) {
+      Ngkey remains = key ^ search;
+      if (remains == 0) {
+        if (state == None) {
+          state = One;
+        }
 #if defined (NG_SHIFTED_DOUJI_MS)
       // センターシフトを押しながらの同時押しの判定
-      if (shifted) {
-        if (key == search) {
-          state = One;
-        } else {
-          return WaitDouji;
-        }
-      } else
+      } else if (shifted) {
+        return WaitDouji;
 #endif
-      {
-        Ngkey remains = key ^ search;
-        switch (remains) {
-          case 0:
-            if (state == None) {
-              state = One;
-            }
-            break;
 #if defined (NG_KOUCHI_SHIFT_MS)  // 後置シフトの時間制限あり
-          case B_SHFT:
-            if (naginata_config.kouchi_shift) {
-              state = WaitShift;
-            }
-            break;
-#endif
-          default:
-            if (naginata_config.kouchi_shift || !(remains & B_SHFT)) {
-              return Multipul;
-            }
-            break;
+      } else if (remains == B_SHFT) {
+        if (naginata_config.kouchi_shift) {
+          state = WaitShift;
         }
+#endif
+      } else if (naginata_config.kouchi_shift || !(remains & B_SHFT)) {
+        return Multipul;
       }
     }
   }
