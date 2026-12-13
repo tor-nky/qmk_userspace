@@ -21,7 +21,7 @@
 //    6KRO(Macを除く) なら、押したキーを最大6個ためて一度に送出し、離すのも一度に出力（最速）
 //    6KRO で Mac なら、USBキーコード順にキーが続くかぎり最大6個ためる（やや高速）
 //    NKRO なら、USBキーコード順にキーが続くかぎりためて一度に送出し、離すのも一度に出力（やや高速）
-void send_string_fast(const char *str, bool is_apple) {
+void send_string_fast(const char *str, const bool is_apple) {
     bool is_output = false;
     bool is_nkro = false;
     #ifdef NKRO_ENABLE
@@ -43,7 +43,7 @@ void send_string_fast(const char *str, bool is_apple) {
         // ※ バッファを空にする前に調べる必要あり
         uint8_t sendable_length = 0;
         // デッドキーの後付けスペースキー対策
-        bool last_has_space = is_key_pressed(KC_SPACE); // QMK Firmware 0.23 〜
+        const bool last_has_space = is_key_pressed(KC_SPACE); // QMK Firmware 0.23 〜
         {
             const char *str_copy = str;
             char ascii_code;
@@ -96,7 +96,7 @@ void send_string_fast(const char *str, bool is_apple) {
         {
             uint8_t last_keycode = 0;
             for (uint8_t len = 0; is_dead || sendable_length > 0; len++) {
-                char ascii_code;
+                char ascii_code;    // is_dead が true のときは使われない
                 uint8_t keycode;
                 if (is_dead) {
                     keycode = KC_SPACE;
