@@ -62,7 +62,7 @@ const uint16_t us2jis[][2] = {
   {KC_CIRC, JP_CIRC},
 };
 
-bool twpair_on_jis(uint16_t keycode, keyrecord_t *record) {
+bool twpair_on_jis(const uint16_t keycode, const keyrecord_t *record) {
   if (!record->event.pressed) return true;
 
   uint16_t skeycode; // シフトビットを反映したキーコード
