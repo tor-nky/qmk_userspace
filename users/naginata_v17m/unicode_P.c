@@ -49,6 +49,10 @@ void unicode_input_finish(void) {
                 tap_code(KC_NUM_LOCK);
             }
             break;
+        case UNICODE_MODE_BSD:  // Windows MS-IME
+            tap_code(KC_F5);
+            tap_code(KC_ENTER);
+            break;
         case UNICODE_MODE_WINCOMPOSE:
             tap_code(KC_ENTER);
             break;
