@@ -6,16 +6,10 @@
 
 /* Mechanical locking support. Use KC_LCAP, KC_LNUM or KC_LSCR instead in keymap */
 #undef LOCKING_SUPPORT_ENABLE
-/* Locking resynchronize hack */
-#undef LOCKING_RESYNC_ENABLE
 
 
 #define NG_KANA_FAST    // 文字列をできるかぎりロールオーバーしながら高速出力
-// 辞書使用の薙刀式
-// #define NG_USE_DIC
-
-// #define NG_USE_KAWASEMI // Mac汎用 → かわせみ専用
-// #define UNICODE_KEY_MAC KC_NO   // Keycodes used for starting Unicode input on different platforms
+#define JIS_KEY_ONLY    // JISキーボードのみで使用
 
 // Forces the keyboard to wait for a USB connection to be established before it starts up
 #define USB_WAIT_FOR_ENUMERATION
