@@ -688,7 +688,8 @@ static void ng_ime_cancel(void) {
       }
       break;
     case NG_MAC:
-      bmp_send_string(SS_TAP(X_NUM_LOCK));
+      // ライブ変換対応
+      bmp_send_string(SS_TAP(X_NUM_LOCK)SS_TAP(X_NUM_LOCK));
       break;
     case NG_IOS:
       bmp_send_string(SS_TAP(X_ESCAPE));
@@ -1372,10 +1373,10 @@ static void ng_white_circle(void) { // ○{改行}
   switch (naginata_config.os) {
     case NG_IOS:
       ng_ime_complete();
-      dic_send_string(PSTR("nagimaru")); // "○"
+      dic_send_string("nagimaru"); // "○"
       break;
     default:
-      ng_send_unicode_string_P(PSTR("○"));
+      ng_send_unicode_string_P("○");
       break;
   }
 #else
@@ -1394,7 +1395,7 @@ static void ng_vertical_line(void) { // ｜{改行}
         ng_ime_complete();
       #else
         ng_ime_complete();
-        dic_send_string(PSTR("nagitase")); // "｜"
+        dic_send_string("nagitase"); // "｜"
       #endif
       break;
     default:
@@ -1403,7 +1404,7 @@ static void ng_vertical_line(void) { // ｜{改行}
       #elif defined(JIS_KEY_ONLY)
         bmp_send_string(SS_LSFT(SS_TAP(X_INTERNATIONAL_3))"\n");
       #else
-        ng_send_unicode_string_P(PSTR("｜"));
+        ng_send_unicode_string_P("｜");
       #endif
       break;
   }
@@ -1427,7 +1428,7 @@ static void ng_ellipsis(void) { // ……{改行}
       ng_ime_complete();
       break;
     default:
-      ng_send_unicode_string_P(PSTR("……"));
+      ng_send_unicode_string_P("……");
       break;
   }
 #else
@@ -1439,10 +1440,10 @@ static void ng_bar(void) { // ――{改行}
   switch (naginata_config.os) {
     case NG_IOS:
       ng_ime_complete();
-      dic_send_string(PSTR("nagiyose")); // "──"
+      dic_send_string("nagiyose"); // "──"
       break;
     default:
-      ng_send_unicode_string_P(PSTR("──"));
+      ng_send_unicode_string_P("──");
       break;
   }
 #else
@@ -1519,11 +1520,11 @@ static void ng_edit_separate_line(void) { // 　　　×　　　×　　　×{�
   switch (naginata_config.os) {
     case NG_IOS:
       ng_edit_3_space();  // {Space 3}
-      dic_send_string(PSTR("nagibatu")); // "　　　×　　　×　　　×"
+      dic_send_string("nagibatu"); // "　　　×　　　×　　　×"
       bmp_send_string("\n");
       break;
     default:
-      ng_send_unicode_string_P(PSTR("　　　×　　　×　　　×"));
+      ng_send_unicode_string_P("　　　×　　　×　　　×");
       bmp_send_string("\n");
       break;
   }
@@ -1623,7 +1624,7 @@ static void ng_left_parenthesis(void) { // ({改行}
         ng_ime_complete();
       #else
         ng_ime_complete();
-        dic_send_string(PSTR("nagihimaka")); // "（"
+        dic_send_string("nagihimaka"); // "（"
       #endif
       break;
     default:
@@ -1632,7 +1633,7 @@ static void ng_left_parenthesis(void) { // ({改行}
       #elif defined(JIS_KEY_ONLY)
         bmp_send_string("*\n");
       #else
-        ng_send_unicode_string_P(PSTR("（"));
+        ng_send_unicode_string_P("（");
       #endif
       break;
   }
@@ -1660,7 +1661,7 @@ static void ng_right_parenthesis(void) { // ){改行}
         ng_ime_complete();
       #else
         ng_ime_complete();
-        dic_send_string(PSTR("nagitomaka")); // "）"
+        dic_send_string("nagitomaka"); // "）"
       #endif
       break;
     default:
@@ -1669,7 +1670,7 @@ static void ng_right_parenthesis(void) { // ){改行}
       #elif defined(JIS_KEY_ONLY)
         bmp_send_string("(\n");
       #else
-        ng_send_unicode_string_P(PSTR("）"));
+        ng_send_unicode_string_P("）");
       #endif
       break;
   }
@@ -1697,7 +1698,7 @@ static void ng_left_corner_bracket(void) { // 「{改行}
         ng_ime_complete();
       #else
         ng_ime_complete();
-        dic_send_string(PSTR("nagihikaka")); // "「"
+        dic_send_string("nagihikaka"); // "「"
       #endif
       break;
     default:
@@ -1706,7 +1707,7 @@ static void ng_left_corner_bracket(void) { // 「{改行}
       #elif defined(JIS_KEY_ONLY)
         bmp_send_string("]\n");
       #else
-        ng_send_unicode_string_P(PSTR("「"));
+        ng_send_unicode_string_P("「");
       #endif
       break;
   }
@@ -1734,7 +1735,7 @@ static void ng_right_corner_bracket(void) { // 」{改行}
         ng_ime_complete();
       #else
         ng_ime_complete();
-        dic_send_string(PSTR("nagitokaka")); // "」"
+        dic_send_string("nagitokaka"); // "」"
       #endif
       break;
     default:
@@ -1743,7 +1744,7 @@ static void ng_right_corner_bracket(void) { // 」{改行}
       #elif defined(JIS_KEY_ONLY)
         bmp_send_string(SS_TAP(X_NONUS_HASH)"\n");
       #else
-        ng_send_unicode_string_P(PSTR("」"));
+        ng_send_unicode_string_P("」");
       #endif
       break;
   }
@@ -1764,10 +1765,10 @@ static void ng_left_white_corner_bracket(void) { // 『{改行}
   switch (naginata_config.os) {
     case NG_IOS:
       ng_ime_complete();
-      dic_send_string(PSTR("nagihinika")); // "『"
+      dic_send_string("nagihinika"); // "『"
       break;
     default:
-      ng_send_unicode_string_P(PSTR("『"));
+      ng_send_unicode_string_P("『");
       break;
   }
 #else
@@ -1779,10 +1780,10 @@ static void ng_right_white_corner_bracket(void) { // 』{改行}
   switch (naginata_config.os) {
     case NG_IOS:
       ng_ime_complete();
-      dic_send_string(PSTR("nagitonika")); // "』"
+      dic_send_string("nagitonika"); // "』"
       break;
     default:
-      ng_send_unicode_string_P(PSTR("』"));
+      ng_send_unicode_string_P("』");
       break;
   }
 #else
@@ -1794,10 +1795,10 @@ static void ng_left_black_lenticular_bracket(void) { // 【{改行}
   switch (naginata_config.os) {
     case NG_IOS:
       ng_ime_complete();
-      dic_send_string(PSTR("nagihisuka")); // "【"
+      dic_send_string("nagihisuka"); // "【"
       break;
     default:
-      ng_send_unicode_string_P(PSTR("【"));
+      ng_send_unicode_string_P("【");
       break;
   }
 #else
@@ -1809,10 +1810,10 @@ static void ng_right_black_lenticular_bracket(void) { // 】{改行}
   switch (naginata_config.os) {
     case NG_IOS:
       ng_ime_complete();
-      dic_send_string(PSTR("nagitosuka")); // "】"
+      dic_send_string("nagitosuka"); // "】"
       break;
     default:
-      ng_send_unicode_string_P(PSTR("】"));
+      ng_send_unicode_string_P("】");
       break;
   }
 #else
@@ -1824,10 +1825,10 @@ static void ng_left_double_angle_bracket(void) { // 《{改行}
   switch (naginata_config.os) {
     case NG_IOS:
       ng_ime_complete();
-      dic_send_string(PSTR("nagihiniya")); // "《"
+      dic_send_string("nagihiniya"); // "《"
       break;
     default:
-      ng_send_unicode_string_P(PSTR("《"));
+      ng_send_unicode_string_P("《");
       break;
   }
 #else
@@ -1839,10 +1840,10 @@ static void ng_right_double_angle_bracket(void) { // 》{改行}
   switch (naginata_config.os) {
     case NG_IOS:
       ng_ime_complete();
-      dic_send_string(PSTR("nagitoniya")); // "》"
+      dic_send_string("nagitoniya"); // "》"
       break;
     default:
-      ng_send_unicode_string_P(PSTR("》"));
+      ng_send_unicode_string_P("》");
       break;
   }
 #else
@@ -1853,8 +1854,7 @@ static void ng_right_double_angle_bracket(void) { // 》{改行}
 static void ng_right_corner_bracket_next_line(void) { // 」{改行}{改行}
 #if defined(NG_BMP)
   ng_right_corner_bracket(); // 」{改行}
-  bmp_send_string("\n");
-  bmp_send_string(SS_DELAY(16));  // 連続押し対策
+  bmp_send_string("\n"SS_DELAY(16));
 #else
   ng_right_corner_bracket(); // 」{改行}
   tap_code(KC_ENTER);
@@ -1874,9 +1874,10 @@ static void ng_right_corner_bracket_next_line_left_corner_bracket(void) { // 」
       ng_left_corner_bracket(); // 「{改行}
       break;
     case NG_MAC:
-      ng_right_corner_bracket(); // 」{改行}
+      ng_send_unicode_string_P("」「");
+      bmp_send_string(SS_LCTL("b"));  // 1文字戻る
       bmp_send_string("\n");
-      ng_left_corner_bracket(); // 「{改行}
+      bmp_send_string(SS_LCTL("f"));  // 1文字進む
       break;
     case NG_IOS:
       ng_right_corner_bracket(); // 」{改行}
@@ -1896,6 +1897,12 @@ static void ng_right_corner_bracket_next_line_left_corner_bracket(void) { // 」
       ng_right_corner_bracket(); // 」{改行}
       tap_code_delay(KC_ENTER, 56);
       ng_left_corner_bracket(); // 「{改行}
+      break;
+    case NG_MAC:
+      ng_send_unicode_string_P(PSTR("」「"));
+      tap_code16(LCTL(KC_B)); // 1文字戻る
+      tap_code(KC_ENTER);
+      tap_code16(LCTL(KC_F)); // 1文字進む
       break;
     default:
       ng_right_corner_bracket(); // 」{改行}
