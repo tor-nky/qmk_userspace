@@ -152,7 +152,7 @@ void ng_send_unicode_string_P(const char *str) {
       bmp_send_unicode_string(str);
       break;
     case NG_LINUX:
-      bmp_send_string(SS_LCTL(" "));
+      bmp_send_string(SS_TAP(X_LANGUAGE_2));
       bmp_send_unicode_string(str);
       bmp_send_string(SS_TAP(X_INTERNATIONAL_2)); // ひらがな
       break;

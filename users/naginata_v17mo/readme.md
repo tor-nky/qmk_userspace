@@ -19,9 +19,32 @@ https://oookaworks.seesaa.net/article/519707171.html#gsc.tab=0
 OLED を使わなければ7番目は不要です。
 1. コンパイルする `qmk compile -kb %キーボード名% -km naginata_v17m`
 1. キーボードに書き込む
+## OSの設定 (BLE Micro Pro以外)
+### Windowsの場合
+キーボードが日本語/英語どちらの設定でも動きます。
+MS-IME専用ですが、「以前のバージョンの Microsoft IME を使う」は必ず無効にしてください。
+### Macの場合
+キーボードが日本語/英語どちらの設定でも動きます。
+「キーボード設定を開く...」から「入力ソース」に英語「U.S.」を加えます。
+「英数」キーでIMをオフにしたとき「U.S.」になるようにしてください。
+
+さらに、[Ishizuki](https://github.com/eswai/Ishizuki)をインストールしてください。
+### Linuxの場合
+キーボードが日本語/英語どちらの設定でも動きます。
+
+IMEのキー設定
+|モード|入力キー|コマンド|備考|
+|---|:---:|:---:|---|
+|変換前入力中|Ctrl Shift Muhenkan|__キャンセル__|追加|
+|変換中|〃|__〃__|追加|
+|入力文字なし|Ctrl Space|__IME を 無効化__|追加|
+|変換前入力中|〃|__〃__||
+|変換中|〃|__〃__||
+
+動作確認：Debian 13 → 2個以上の記号は不可
 ## OSなどの設定 (BLE Micro Pro)
 vial-qmk/keyboards/ble_micro_pro/keymaps/ 下の [naginata_v17m/](https://github.com/tor-nky/vial-qmk/tree/kana/naginata/keyboards/ble_micro_pro/keymaps/naginata_v17m) と [vial/](https://github.com/tor-nky/vial-qmk/tree/kana/naginata/keyboards/ble_micro_pro/keymaps/vial) の内容の違いをお調べ下さい。
-### Windows辞書式の場合
+### Windowsの場合
 キーボードが日本語/英語どちらの設定でも動きます。
 MS-IME専用ですが、「以前のバージョンの Microsoft IME を使う」は必ず無効にしてください。
 ### Macの場合
@@ -54,29 +77,6 @@ iOSの日本語IMに備わっていないので「ひらがな変換」「カタ
 |】|なぎとすか|__なぎ__ なたしき __と__ じ __す__ みつき __か__ っこ|
 |《|なぎひにや|__なぎ__ なたしき __ひ__ らき __に__ じゅう __や__ まかっこ|
 |》|なぎとにや|__なぎ__ なたしき __と__ じ __に__ じゅう __や__ まかっこ|
-## OSの設定 (BLE Micro Pro以外)
-### Windowsの場合
-キーボードが日本語/英語どちらの設定でも動きます。
-MS-IME専用ですが、「以前のバージョンの Microsoft IME を使う」は必ず無効にしてください。
-### Macの場合
-キーボードが日本語/英語どちらの設定でも動きます。
-「キーボード設定を開く...」から「入力ソース」に英語「U.S.」を加えます。
-「英数」キーでIMをオフにしたとき「U.S.」になるようにしてください。
-
-さらに、[Ishizuki](https://github.com/eswai/Ishizuki)をインストールしてください。
-### Linuxの場合
-キーボードが日本語/英語どちらの設定でも動きます。
-
-IMEのキー設定
-|モード|入力キー|コマンド|備考|
-|---|:---:|:---:|---|
-|変換前入力中|Ctrl Shift Muhenkan|__キャンセル__|追加|
-|変換中|〃|__〃__|追加|
-|入力文字なし|Ctrl Space|__IME を 無効化__|追加|
-|変換前入力中|〃|__〃__||
-|変換中|〃|__〃__||
-
-動作確認：Debian 13 → 2個以上の記号は不可
 ## QMKファームウェアの設定
 独自拡張として、標準のシフト&スペースに加えて、シフト&エンターキーを追加しました。
 NG_SHFT2をキーマップに配置すると、単押しならエンター、
