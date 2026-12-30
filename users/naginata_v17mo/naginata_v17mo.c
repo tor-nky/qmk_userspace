@@ -1764,8 +1764,16 @@ static void ng_left_white_corner_bracket(void) { // 『{改行}
 #if defined(NG_BMP)
   switch (naginata_config.os) {
     case NG_IOS:
-      ng_ime_complete();
-      dic_send_string("nagihinika"); // "『"
+      #if defined(ANSI_KEY_ONLY)
+        bmp_send_string(SS_LSFT("["));
+        ng_ime_complete();
+      #elif defined(JIS_KEY_ONLY)
+        bmp_send_string(SS_LSFT("]"));
+        ng_ime_complete();
+      #else
+        ng_ime_complete();
+        dic_send_string("nagihinika"); // "『"
+      #endif
       break;
     default:
       ng_send_unicode_string_P("『");
@@ -1779,8 +1787,16 @@ static void ng_right_white_corner_bracket(void) { // 』{改行}
 #if defined(NG_BMP)
   switch (naginata_config.os) {
     case NG_IOS:
-      ng_ime_complete();
-      dic_send_string("nagitonika"); // "』"
+      #if defined(ANSI_KEY_ONLY)
+        bmp_send_string(SS_LSFT("]"));
+        ng_ime_complete();
+      #elif defined(JIS_KEY_ONLY)
+        bmp_send_string(SS_LSFT(SS_TAP(X_NONUS_HASH)));
+        ng_ime_complete();
+      #else
+        ng_ime_complete();
+        dic_send_string("nagitonika"); // "』"
+      #endif
       break;
     default:
       ng_send_unicode_string_P("』");
